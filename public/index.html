@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sounds Fishy — 120 คำถามแปลก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- หน้า 1: สร้างหรือเข้าห้อง -->
+  <main id="screen-home" class="screen active">
+    <div class="panel">
+      <div class="tag">คลังคำถามแปลก <span id="total-q">120</span> ข้อ</div>
+      <h1>SOUNDS FISHY <span class="th">ปลาฟ้า · ปลาแดง</span></h1>
+      <p class="subtitle">เรียบง่าย คลีนสุด ๆ — พูดหลอกกันสด ๆ ไม่ต้องกดโหวตในจอ</p>
+
+      <label class="field-label" for="input-name">ชื่อเล่นของคุณ</label>
+      <input id="input-name" class="input" type="text" maxlength="18" placeholder="เช่น ต้น, บีม, มายด์" />
+
+      <button id="btn-create" class="btn btn-primary btn-lg">สร้างห้องใหม่</button>
+
+      <div class="divider"><span>หรือเข้าห้องเพื่อน</span></div>
+
+      <form id="form-join" class="join-row" autocomplete="off">
+        <input id="input-code" class="input code-input" type="text" maxlength="4" placeholder="รหัส 4 หลัก" />
+        <button type="submit" class="btn btn-secondary btn-lg">เข้าห้อง</button>
+      </form>
+      <p id="home-error" class="error-text" role="alert"></p>
+    </div>
+  </main>
+
+  <!-- หน้า 2: ห้องรอ (Lobby) -->
+  <main id="screen-lobby" class="screen">
+    <div class="panel wide">
+      <div class="lobby-head">
+        <div>
+          <span class="mini-label">รหัสห้อง Private</span>
+          <button id="btn-copy-link" class="code-pill" title="คัดลอกลิงก์เชิญ">
+            <span id="lobby-code">----</span>
+            <span class="copy-tag">คัดลอกลิงก์</span>
+          </button>
+        </div>
+        <div class="player-count-badge" id="lobby-count">0 คน</div>
+      </div>
+
+      <p id="host-hint" class="muted-note">รอเจ้าของห้องกดเริ่มเกม (ขั้นต่ำ 3 คน)</p>
+      <div id="lobby-players" class="player-grid"></div>
+
+      <div class="lobby-actions">
+        <button id="btn-start" class="btn btn-primary btn-lg hidden">เริ่มรอบแรกเลย!</button>
+        <button id="btn-leave" class="btn btn-ghost">← ออกจากห้อง</button>
+      </div>
+      <p id="lobby-error" class="error-text"></p>
+    </div>
+  </main>
+
+  <!-- หน้า 3: เล่นเกม (คลีนสุด ๆ — ไม่มีรายชื่อเพื่อน!) -->
+  <main id="screen-game" class="screen">
+    <div class="panel wide game-panel">
+      <header class="game-top">
+        <span class="room-chip" id="game-round">ห้อง ---- · รอบ 1</span>
+        <span class="guesser-chip" id="guesser-chip">คนทาย: -</span>
+      </header>
+
+      <!-- ประโยคคำถามใหญ่เต็มตา -->
+      <section class="question-card">
+        <div class="q-label">คำถามรอบนี้</div>
+        <div class="q-text" id="question-text">-</div>
+      </section>
+
+      <!-- กล่องบทบาทส่วนตัว (คนทายจะไม่เห็นกล่องคำตอบเลย!) -->
+      <section id="role-box" class="role-box hidden">
+        <div class="role-badge" id="role-badge">-</div>
+        <div class="answer-main" id="answer-main"></div>
+        <div class="answer-note" id="answer-note"></div>
+      </section>
+
+      <!-- เฉลยหลังจบรอบ -->
+      <section id="reveal-box" class="reveal-box hidden">
+        <div class="reveal-title">เฉลยรอบนี้!</div>
+        <div class="reveal-answer" id="reveal-answer">-</div>
+        <div class="reveal-blue" id="reveal-blue">ปลาสีฟ้า (คำตอบจริง): -</div>
+      </section>
+
+      <!-- ปุ่มควบคุมสำหรับเจ้าของห้อง -->
+      <footer id="host-controls" class="host-controls hidden">
+        <button id="btn-reveal" class="btn btn-secondary btn-lg">เฉลยรอบนี้</button>
+        <button id="btn-next" class="btn btn-primary btn-lg">รอบถัดไป</button>
+        <button id="btn-lobby" class="btn btn-ghost">กลับห้องรอ</button>
+      </footer>
+      <p id="wait-note" class="muted-note hidden">รอเจ้าของห้องกดเฉลย / รอบถัดไป</p>
+      <p id="game-error" class="error-text"></p>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

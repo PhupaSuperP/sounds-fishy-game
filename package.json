@@ -1,0 +1,13 @@
+{
+  "name": "sounds-fishy-thai",
+  "version": "1.0.0",
+  "description": "Minimal private Thai Sounds Fishy web game with 120 bizarre trivia questions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
